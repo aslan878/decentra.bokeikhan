@@ -221,6 +221,134 @@
         .stats-card:hover {
             box-shadow: var(--shadow);
         }
+        
+        /* Улучшенные стили */
+        .card {
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn {
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+        
+        .analysis-badge {
+            transition: all 0.3s ease;
+        }
+        
+        .analysis-badge:hover {
+            transform: scale(1.05);
+        }
+        
+        .upload-area {
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            transform: scale(1.02);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-header h2 {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .feature-card .card-body {
+            padding: 2rem;
+        }
+        
+        .feature-card .card-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card .card-text {
+            line-height: 1.6;
+        }
+        
+        .stats-card .card-body {
+            padding: 1.5rem;
+        }
+        
+        .footer {
+            margin-top: 3rem;
+        }
+        
+        .footer h6 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .footer ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+        }
+        
+        /* Новые стили для улучшенного дизайна */
+        .rounded-4 {
+            border-radius: 1rem !important;
+        }
+        
+        .rounded-top-4 {
+            border-top-left-radius: 1rem !important;
+            border-top-right-radius: 1rem !important;
+        }
+        
+        .rounded-pill {
+            border-radius: 50rem !important;
+        }
+        
+        .shadow-sm {
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075) !important;
+        }
+        
+        .fw-bold {
+            font-weight: 700 !important;
+        }
+        
+        .fs-3 {
+            font-size: 1.75rem !important;
+        }
+        
+        .fs-6 {
+            font-size: 1rem !important;
+        }
+        
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+        
+        .border-0 {
+            border: 0 !important;
+        }
+        
+        .g-4 > * {
+            margin-bottom: 1.5rem;
+        }
+        
+        .g-4 {
+            --bs-gutter-x: 1.5rem;
+            --bs-gutter-y: 1.5rem;
+        }
     </style>
 </head>
 <body class="gradient-bg">
@@ -256,7 +384,22 @@
 
     <footer class="footer text-center py-4 mt-5">
         <div class="container">
-            <p class="mb-0">&copy; 2024 CarAnalyzer. Анализ автомобилей с помощью машинного обучения.</p>
+            <div class="row">
+                <div class="col-md-6">
+                    <h6 class="text-white mb-3">
+                        <i class="fas fa-car me-2"></i>CarAnalyzer
+                    </h6>
+                    <p class="text-light mb-0">Умный анализ автомобилей с ИИ-рекомендациями</p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-white mb-3">Возможности</h6>
+                    <ul class="list-unstyled text-light">
+                        <li><i class="fas fa-check me-2"></i>Анализ чистоты</li>
+                        <li><i class="fas fa-check me-2"></i>Проверка состояния</li>
+                        <li><i class="fas fa-check me-2"></i>Рекомендации по уходу</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </footer>
 

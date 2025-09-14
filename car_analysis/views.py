@@ -93,3 +93,16 @@ def api_analyze(request):
                 })
     
     return JsonResponse({'success': False, 'error': 'Неверные данные'})
+
+def clear_all_analyses(request):
+    """Очистка всех анализов"""
+    if request.method == 'POST':
+        try:
+            # Удаляем все анализы
+            count = CarAnalysis.objects.count()
+            CarAnalysis.objects.all().delete()
+            messages.success(request, f'Успешно удалено {count} анализов.')
+        except Exception as e:
+            messages.error(request, f'Ошибка при удалении: {str(e)}')
+    
+    return redirect('car_analysis:home')

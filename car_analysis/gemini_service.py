@@ -24,7 +24,11 @@ class GeminiCarAnalysisService:
             
             # Создание промпта для анализа
             prompt = """
-            Проанализируй это изображение автомобиля и определи:
+            Проанализируй это изображение и определи:
+            
+            0. ПРОВЕРКА: Это автомобиль или другое транспортное средство?
+            - Если это НЕ автомобиль (мотоцикл, велосипед, грузовик, автобус, трактор и т.д.), верни "not_car": true
+            - Если это автомобиль (легковая машина), верни "not_car": false
             
             1. ЧИСТОТА: Оцени, чистый ли автомобиль или грязный
             - clean: если автомобиль чистый, без грязи, пыли, пятен
@@ -38,6 +42,7 @@ class GeminiCarAnalysisService:
             
             Ответь СТРОГО в формате JSON:
             {
+                "not_car": true или false,
                 "cleanliness": "clean" или "dirty",
                 "condition": "good" или "damaged", 
                 "analysis_details": "подробное описание того, что ты видишь на фото",
@@ -65,6 +70,20 @@ class GeminiCarAnalysisService:
             if json_match:
                 json_str = json_match.group()
                 result = json.loads(json_str)
+                
+                # Проверяем, является ли объект автомобилем
+                if result.get('not_car', False):
+                    return {
+                        'success': False,
+                        'error': 'На изображении не автомобиль. Пожалуйста, загрузите фото легкового автомобиля.',
+                        'cleanliness': 'unknown',
+                        'condition': 'unknown',
+                        'analysis_details': 'Обнаружено не автомобильное транспортное средство',
+                        'confidence_score': 0.0,
+                        'cleaning_recommendations': '',
+                        'improvement_suggestions': '',
+                        'maintenance_tips': ''
+                    }
                 
                 return {
                     'success': True,

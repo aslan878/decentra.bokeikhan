@@ -5,7 +5,7 @@
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <div class="card card-hover shadow">
+        <div class="card card-hover shadow-lg">
             <div class="card-header text-white text-center">
                 <h2>
                     <i class="fas fa-car-side me-3"></i>
@@ -30,8 +30,8 @@
                     </div>
                     
                     <div class="text-center mt-4">
-                        <button type="submit" class="btn btn-primary btn-lg" id="analyze-btn">
-                            <i class="fas fa-search"></i> Анализировать автомобиль
+                        <button type="submit" class="btn btn-primary btn-lg px-4 py-3" id="analyze-btn">
+                            <i class="fas fa-search me-2"></i> Анализировать автомобиль
                         </button>
                     </div>
                 </form>
@@ -118,7 +118,7 @@
                                             </span>
                                         </div>
                                         <div class="mt-auto">
-                                            {% if analysis.condition == 'good' %}
+                                            {% if analysis.condition == 'good' and analysis.cleanliness == 'clean' %}
                                             <div class="d-flex align-items-center">
                                                 <span class="text-success me-2">
                                                     <i class="fas fa-star"></i>
@@ -129,7 +129,18 @@
                                                 </span>
                                                 <small class="text-success fw-bold">Отличное состояние</small>
                                             </div>
-                                            {% else %}
+                                            {% elif analysis.condition == 'good' and analysis.cleanliness == 'dirty' %}
+                                            <div class="d-flex align-items-center">
+                                                <span class="text-warning me-2">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="far fa-star"></i>
+                                                </span>
+                                                <small class="text-warning fw-bold">Требует мойки</small>
+                                            </div>
+                                            {% elif analysis.condition == 'damaged' and analysis.cleanliness == 'clean' %}
                                             <div class="d-flex align-items-center">
                                                 <span class="text-warning me-2">
                                                     <i class="fas fa-star"></i>
@@ -138,7 +149,29 @@
                                                     <i class="far fa-star"></i>
                                                     <i class="far fa-star"></i>
                                                 </span>
-                                                <small class="text-warning fw-bold">Требует внимания</small>
+                                                <small class="text-warning fw-bold">Есть повреждения</small>
+                                            </div>
+                                            {% elif analysis.condition == 'damaged' and analysis.cleanliness == 'dirty' %}
+                                            <div class="d-flex align-items-center">
+                                                <span class="text-danger me-2">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="far fa-star"></i>
+                                                    <i class="far fa-star"></i>
+                                                    <i class="far fa-star"></i>
+                                                    <i class="far fa-star"></i>
+                                                </span>
+                                                <small class="text-danger fw-bold">Критическое состояние</small>
+                                            </div>
+                                            {% else %}
+                                            <div class="d-flex align-items-center">
+                                                <span class="text-danger me-2">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="far fa-star"></i>
+                                                    <i class="far fa-star"></i>
+                                                    <i class="far fa-star"></i>
+                                                </span>
+                                                <small class="text-danger fw-bold">Требует ремонта</small>
                                             </div>
                                             {% endif %}
                                         </div>
@@ -150,13 +183,44 @@
                     {% endfor %}
                 </div>
                 <div class="text-center">
-                    <a href="{% url 'car_analysis:list' %}" class="btn btn-outline-primary">
-                        <i class="fas fa-list"></i> Все анализы
+                    <a href="{% url 'car_analysis:list' %}" class="btn btn-outline-primary me-3 px-4">
+                        <i class="fas fa-list me-2"></i> Все анализы
                     </a>
+                    <button type="button" class="btn btn-outline-danger px-4" data-bs-toggle="modal" data-bs-target="#clearModal">
+                        <i class="fas fa-trash me-2"></i> Очистить все
+                    </button>
                 </div>
             </div>
         </div>
         {% endif %}
+    </div>
+</div>
+
+<!-- Модальное окно подтверждения очистки -->
+<div class="modal fade" id="clearModal" tabindex="-1" aria-labelledby="clearModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="clearModalLabel">
+                    <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                    Подтверждение очистки
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Вы уверены, что хотите удалить все анализы?</p>
+                <p class="text-muted">Это действие нельзя отменить.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Отмена</button>
+                <form method="post" action="{% url 'car_analysis:clear' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger px-4">
+                        <i class="fas fa-trash me-2"></i>Удалить все
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}
