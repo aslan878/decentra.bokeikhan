@@ -1,0 +1,92 @@
+{% extends 'car_analysis/base.html' %}
+
+{% block title %}История анализов - CarAnalyzer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header text-white">
+                <h2><i class="fas fa-history me-2"></i> История анализов автомобилей</h2>
+                <p class="mb-0">Все проведенные анализы с результатами</p>
+            </div>
+            <div class="card-body">
+                {% if analyses %}
+                    <div class="row">
+                        {% for analysis in analyses %}
+                        <div class="col-lg-6 col-xl-4 mb-4">
+                            <div class="card card-hover h-100">
+                                <img src="{{ analysis.image.url }}" class="card-img-top" alt="Фото автомобиля" style="height: 200px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h6 class="card-title">
+                                        <i class="fas fa-calendar"></i> {{ analysis.created_at|date:"d.m.Y H:i" }}
+                                    </h6>
+                                    
+                                    <div class="d-flex gap-2 mb-3">
+                                        <span class="badge {% if analysis.cleanliness == 'clean' %}bg-success{% else %}bg-warning{% endif %} analysis-badge">
+                                            <i class="fas fa-{% if analysis.cleanliness == 'clean' %}check{% else %}times{% endif %}"></i>
+                                            {{ analysis.get_cleanliness_display }}
+                                        </span>
+                                        <span class="badge {% if analysis.condition == 'good' %}bg-success{% else %}bg-danger{% endif %} analysis-badge">
+                                            <i class="fas fa-{% if analysis.condition == 'good' %}shield-alt{% else %}exclamation-triangle{% endif %}"></i>
+                                            {{ analysis.get_condition_display }}
+                                        </span>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        {% if analysis.condition == 'good' %}
+                                        <div class="text-center">
+                                            <span class="text-success">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </span>
+                                            <small class="text-muted d-block">5/5 звезд</small>
+                                        </div>
+                                        {% else %}
+                                        <div class="text-center">
+                                            <span class="text-warning">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </span>
+                                            <small class="text-muted d-block">3/5 звезд</small>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    {% if analysis.analysis_details %}
+                                    <p class="card-text small text-muted">
+                                        {{ analysis.analysis_details|truncatewords:15 }}
+                                    </p>
+                                    {% endif %}
+                                    
+                                    <div class="d-grid">
+                                        <a href="{% url 'car_analysis:result' analysis.id %}" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-eye"></i> Подробнее
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-car fa-5x text-muted mb-3"></i>
+                        <h4 class="text-muted">Анализы не найдены</h4>
+                        <p class="text-muted">Загрузите первое фото автомобиля для анализа</p>
+                        <a href="{% url 'car_analysis:home' %}" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Начать анализ
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

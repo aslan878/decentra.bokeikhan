@@ -1,0 +1,182 @@
+{% extends 'car_analysis/base.html' %}
+
+{% block title %}Результат анализа - CarAnalyzer{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card shadow-lg">
+            <div class="card-header text-white text-center">
+                <h2><i class="fas fa-check-circle me-2"></i> Результат анализа автомобиля</h2>
+                <p class="mb-0">Анализ завершен {{ analysis.created_at|date:"d.m.Y в H:i" }}</p>
+            </div>
+            <div class="card-body p-4">
+                <div class="row">
+                    <!-- Изображение -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="card">
+                            <img src="{{ analysis.image.url }}" class="card-img-top" alt="Анализируемое изображение" style="max-height: 400px; object-fit: cover;">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Загруженное изображение</h5>
+                                <p class="text-muted">Дата загрузки: {{ analysis.created_at|date:"d.m.Y H:i" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Результаты анализа -->
+                    <div class="col-lg-6">
+                        <div class="row">
+                            <!-- Чистота -->
+                            <div class="col-12 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <div class="mb-3">
+                                            <i class="fas fa-{% if analysis.cleanliness == 'clean' %}check-circle{% else %}times-circle{% endif %} fa-3x text-{% if analysis.cleanliness == 'clean' %}success{% else %}warning{% endif %}"></i>
+                                        </div>
+                                        <h4 class="card-title">Чистота</h4>
+                                        <span class="badge {% if analysis.cleanliness == 'clean' %}bg-success{% else %}bg-warning{% endif %} analysis-badge fs-6">
+                                            {{ analysis.get_cleanliness_display }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Состояние -->
+                            <div class="col-12 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body text-center">
+                                        <div class="mb-3">
+                                            <i class="fas fa-{% if analysis.condition == 'good' %}shield-alt{% else %}exclamation-triangle{% endif %} fa-3x text-{% if analysis.condition == 'good' %}success{% else %}danger{% endif %}"></i>
+                                        </div>
+                                        <h4 class="card-title">Состояние</h4>
+                                        <span class="badge {% if analysis.condition == 'good' %}bg-success{% else %}bg-danger{% endif %} analysis-badge fs-6">
+                                            {{ analysis.get_condition_display }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Оценка состояния автомобиля -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">
+                                    <i class="fas fa-star"></i> Оценка состояния автомобиля
+                                </h5>
+                                {% if analysis.condition == 'good' %}
+                                <div class="mb-3">
+                                    <span class="text-success" style="font-size: 2rem;">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </span>
+                                </div>
+                                <h4 class="text-success">5/5 звезд</h4>
+                                <p class="text-muted">Отличное состояние - автомобиль в идеальном состоянии</p>
+                                {% else %}
+                                <div class="mb-3">
+                                    <span class="text-warning" style="font-size: 2rem;">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </span>
+                                </div>
+                                <h4 class="text-warning">3/5 звезд</h4>
+                                <p class="text-muted">Требует внимания - обнаружены повреждения</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Детали анализа -->
+                {% if analysis.analysis_details %}
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-info-circle"></i> Детали анализа
+                                </h5>
+                                <p class="card-text">{{ analysis.analysis_details }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Рекомендации по улучшению -->
+                <div class="row mt-4">
+                    <!-- Рекомендации по очистке -->
+                    {% if analysis.cleaning_recommendations %}
+                    <div class="col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-spray-can"></i> Очистка нализов
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">{{ analysis.cleaning_recommendations }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Предложения по улучшению -->
+                    {% if analysis.improvement_suggestions %}
+                    <div class="col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-info text-white">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-tools"></i> Улучшения
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">{{ analysis.improvement_suggestions }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Советы по уходу -->
+                    {% if analysis.maintenance_tips %}
+                    <div class="col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-heart"></i> Уход
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text">{{ analysis.maintenance_tips }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Действия -->
+                <div class="row mt-4">
+                    <div class="col-12 text-center">
+                        <a href="{% url 'car_analysis:home' %}" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-plus"></i> Новый анализ
+                        </a>
+                        <a href="{% url 'car_analysis:list' %}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-list"></i> Все анализы
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
